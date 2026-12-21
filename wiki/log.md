@@ -1,0 +1,14 @@
+# Wiki Log
+
+## [2026-12-21] ingest | Codexion
+- Disposition: New
+- Raw: raw/concurrency/codexion-subject.md
+- Updated: Dongle Arbitration: FIFO and EDF
+
+## [2026-12-21] ingest | Multithreading in C
+- Disposition: New
+- Raw: raw/concurrency/2026-07-06-multithreading-in-c.md
+
+## [2026-12-21] ingest | Mutex Lock (Linux Thread Synchronization)
+- Disposition: New
+- Raw: raw/concurrency/2025-08-25-mutex-lock-linux-thread-synchronization.md
