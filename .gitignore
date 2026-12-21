@@ -1,7 +1,4 @@
-ft_printf
-push_swap
-checker
-*.txt
+codexion
 tests/test_*
 !tests/test_*.c
 
