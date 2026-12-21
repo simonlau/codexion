@@ -1,7 +1,7 @@
 # Multithreading in C
 
-> Sources: GeeksforGeeks, 2026-07-06
-> Raw: [2026-07-06-multithreading-in-c.md](../../raw/concurrency/2026-07-06-multithreading-in-c.md)
+> Sources: GeeksforGeeks, 2026-07-06; Stack Overflow (leeeroy, C. K. Young, Dmitry), 2010-01-24
+> Raw: [2026-07-06-multithreading-in-c.md](../../raw/concurrency/2026-07-06-multithreading-in-c.md); [2010-01-24-significance-of-pthread-flag.md](../../raw/concurrency/2010-01-24-significance-of-pthread-flag.md)
 > Updated: 2026-12-21
 
 ## Overview
@@ -28,6 +28,14 @@ Using pthreads means including `<pthread.h>`; when required, the program is comp
 | `pthread_exit(value)` | Explicitly terminates the calling thread; nothing after the call executes. |
 | `pthread_cancel(thread)` | Requests cancellation of a thread. Actual termination depends on whether the target is cancellable and handles cancellation. |
 | `pthread_self()` | Returns the ID of the calling thread, useful for identifying or storing it. |
+
+## Compiling and linking: -pthread vs -lpthread
+
+- `-pthread` is a compiler-driver option, not only a linker flag. GCC's manual says it "Adds support for multithreading with the pthreads library" and that it "sets flags for both the preprocessor and linker".
+- `-lpthread` only links the pthreads library at the linking stage.
+- On the accepted answer's machine, `gcc -dumpspecs | grep pthread` reveals specs that compile files with `-D_REENTRANT` and link them with `-lpthread`. Other platforms may differ, so `-pthread` is the portable choice.
+- With GNU libc, `_REENTRANT` changes how some libc headers behave; for example, `errno` becomes a call to a function returning a thread-local location.
+- Practical takeaway: pass `-pthread` at both compile and link time instead of hand-mixing `-lpthread`.
 
 ## Common multithreading issues
 

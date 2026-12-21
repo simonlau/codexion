@@ -16,3 +16,7 @@
 ## [2026-12-21] ingest | Priority Queue in C
 - Disposition: New
 - Raw: raw/data-structures/2024-05-24-c-priority-queue.md
+
+## [2026-12-21] ingest | Multithreading in C
+- Disposition: Update
+- Raw: raw/concurrency/2010-01-24-significance-of-pthread-flag.md
