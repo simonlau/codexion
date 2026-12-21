@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   codexion.h                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: simonlau <simonlau@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/21 14:37:05 by simonlau          #+#    #+#             */
+/*   Updated: 2026/12/21 14:37:51 by simonlau         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef CODEXION_H
 # define CODEXION_H
 
@@ -5,11 +17,11 @@
 # include <stdlib.h>
 # include <string.h>
 
-typedef enum
+typedef enum e_bool
 {
 	false,
 	true
-}				e_bool;
+}				t_bool;
 
 typedef enum e_scheduler
 {
