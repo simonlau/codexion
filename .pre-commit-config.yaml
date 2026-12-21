@@ -1,0 +1,47 @@
+repos:
+  - repo: local
+    hooks:
+      - id: c-formatter-42
+        name: c_formatter_42
+        entry: c_formatter_42
+        language: python
+        additional_dependencies: [c-formatter-42]
+        files: ^[^/]+\.[ch]$
+        # types: [c]
+
+      - id: norminette
+        name: norminette
+        entry: norminette
+        language: python
+        additional_dependencies: [norminette]
+        files: ^[^/]+\.[ch]$
+        args: [-R, CheckForbiddenSourceHeader]
+
+      - id: check-42-makefile
+        name: Check 42 Makefile rules
+        entry: bash -c
+        args:
+          - |
+            for f in "$@"; do
+              # Check for wildcard usage
+              # if grep -E '(\$\(wildcard|\*\.c|\*\.o)' "$f"; then
+              #   echo "Error in $f: Wildcards are forbidden by the 42 Norm."
+              #   exit 1
+              # fi
+              # Check for required rules
+              for rule in all clean fclean re; do
+                if ! grep -Eq "^${rule}:" "$f"; then
+                  echo "Error in $f: Missing required rule '$rule'."
+                  exit 1
+                fi
+              done
+              # Check for required compiler flags
+              if ! grep -Eq '(-Wall.*-Wextra.*-Werror|-Wall.*-Werror.*-Wextra|-Wextra.*-Wall.*-Werror|-Wextra.*-Werror.*-Wall|-Werror.*-Wall.*-Wextra|-Werror.*-Wextra.*-Wall)' "$f"; then
+                echo "Error in $f: Missing -Wall -Wextra -Werror flags."
+                exit 1
+              fi
+            done
+          - --
+        language: system
+        files: (^|/)Makefile$
+
