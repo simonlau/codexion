@@ -12,3 +12,7 @@
 ## [2026-12-21] ingest | Mutex Lock (Linux Thread Synchronization)
 - Disposition: New
 - Raw: raw/concurrency/2025-08-25-mutex-lock-linux-thread-synchronization.md
+
+## [2026-12-21] ingest | Priority Queue in C
+- Disposition: New
+- Raw: raw/data-structures/2024-05-24-c-priority-queue.md
