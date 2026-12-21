@@ -9,5 +9,5 @@ int	run_simulation(t_config *config)
 {
 	(void)config;
 	printf("codexion: placeholder simulation\n");
-	return (0);
+	return (EXIT_SUCCESS);
 }

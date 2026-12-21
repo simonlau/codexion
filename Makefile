@@ -22,10 +22,13 @@ $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(TEST_BINS): %: %.c $(LIB_SRCS) $(HEADERS) $(TEST_HEADERS)
-	$(CC) $(CFLAGS) $(SANFLAGS) -I. $< $(LIB_SRCS) -o $@
+	$(CC) $(CFLAGS) $(SANFLAGS) -I. $< $(LIB_SRCS) -o $@ && $@ --report-error || exit 1;
 
 test: $(TEST_BINS)
-	@set -e; for t in $(TEST_BINS); do echo "==> $$t"; ./$$t; done
+	@for t in $(TEST_BINS); do \
+		echo "==> $$t"; \
+		./$$t || { echo "FAILED: $$t"; exit 1; }; \
+	done
 
 clean:
 	rm -f $(OBJS)

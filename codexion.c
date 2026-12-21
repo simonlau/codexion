@@ -6,6 +6,6 @@ int	main(int argc, char **argv)
 
 	memset(&config, 0, sizeof(config));
 	if (parse_args(argc, argv, &config))
-		return (1);
+		return (EXIT_SUCCESS);
 	return (run_simulation(&config));
 }
