@@ -1,0 +1,67 @@
+# Multithreading in C
+
+> Sources: GeeksforGeeks, 2026-07-06
+> Raw: [2026-07-06-multithreading-in-c.md](../../raw/concurrency/2026-07-06-multithreading-in-c.md)
+> Updated: 2026-12-21
+
+## Overview
+
+Multithreading divides a process into several threads that execute concurrently, letting a program do multiple tasks at once inside a single process. Threads are lightweight execution units, and they share the process's resources while still running independently. In C, the POSIX Threads (pthread) library provides the API for creating, managing, synchronizing and terminating them.
+
+## Threads vs processes
+
+A thread is an independent sequence of execution within a process. Unlike separate processes, threads share the same memory space and operating system resources:
+
+- Each thread keeps its own program counter, registers and stack.
+- Threads share code, data, files and signals.
+- Creating a thread is faster than creating a process.
+- Multiple threads can execute concurrently.
+
+## The pthread API
+
+Using pthreads means including `<pthread.h>`; when required, the program is compiled with `gcc program.c -lpthread` to link the library.
+
+| Function | Purpose |
+|----------|---------|
+| `pthread_create(thread, attr, routine, arg)` | Creates and starts a thread. `thread` stores the new thread ID, `attr` holds attributes (`NULL` for defaults), `routine` is the function the thread runs, and `arg` is passed to it. |
+| `pthread_join(thread, retval)` | Blocks the calling thread until the given thread terminates. |
+| `pthread_exit(value)` | Explicitly terminates the calling thread; nothing after the call executes. |
+| `pthread_cancel(thread)` | Requests cancellation of a thread. Actual termination depends on whether the target is cancellable and handles cancellation. |
+| `pthread_self()` | Returns the ID of the calling thread, useful for identifying or storing it. |
+
+## Common multithreading issues
+
+- **Race conditions**: multiple threads access shared data simultaneously, producing unpredictable results (for example, two threads updating the same counter variable).
+- **Deadlocks**: threads wait indefinitely for resources held by each other (thread A waits on a resource held by thread B, while B waits on one held by A).
+- **Starvation**: a thread is continuously denied access to resources (for example, a low-priority thread waiting indefinitely while high-priority threads keep executing).
+
+## Synchronization mechanisms
+
+Thread synchronization ensures safe access to shared resources. Common mechanisms:
+
+- **Mutexes** allow only one thread to access a resource at a time.
+- **Semaphores** control access using counters.
+- **Condition variables** let threads wait for specific conditions.
+- **Barriers** synchronize multiple threads at predefined points.
+- **Read-write locks** permit multiple readers and a single writer.
+
+## Trade-offs
+
+Advantages:
+
+- Improves application performance and CPU utilization.
+- Gives better responsiveness and a better user experience.
+- Shares and uses system resources efficiently.
+- Scales better when handling multiple concurrent tasks.
+
+Disadvantages:
+
+- Program design and implementation become more complex.
+- Shared resources require careful synchronization.
+- Concurrency issues such as race conditions and deadlocks appear.
+- Thread creation, scheduling and management add overhead.
+
+## See Also
+
+- [Codexion](codexion.md)
+- [Dongle Arbitration: FIFO and EDF](dongle-arbitration.md)
