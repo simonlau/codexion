@@ -25,3 +25,7 @@
 - Disposition: New; Update
 - Raw: raw/concurrency/2022-11-02-threads-mutexes-concurrent-programming-in-c.md
 - Updated: Deadlocks; Multithreading in C; Mutex Lock (Linux Thread Synchronization)
+
+## [2026-12-23] ingest | Producer-Consumer Problem in C
+- Disposition: New
+- Raw: raw/concurrency/2025-07-23-producer-consumer-problem-in-c.md

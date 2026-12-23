@@ -12,6 +12,7 @@ Concurrent systems: threads, shared resources, scheduling and synchronization.
 | [Mutex Lock (Linux Thread Synchronization)](concurrency/mutex-lock.md) | How a mutex serializes critical sections, with the pthread init/lock/unlock/destroy pattern. | 2026-12-23 |
 | [Data Races](concurrency/data-races.md) | Lost updates on shared memory, how to detect them with sanitizers and valgrind, and how to prevent them. | 2026-12-23 |
 | [Deadlocks](concurrency/deadlocks.md) | When threads wait on each other's locks forever, and the strategies for avoiding or handling it. | 2026-12-23 |
+| [Producer-Consumer Problem in C](concurrency/producer-consumer-problem-in-c.md) | Fixed-size shared buffer, full/empty conditions, sleep-and-notify, and a C/OpenMP critical-section example. | 2026-12-23 |
 
 ## data-structures
 
