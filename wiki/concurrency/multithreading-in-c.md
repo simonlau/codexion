@@ -1,7 +1,7 @@
 # Multithreading in C
 
-> Sources: GeeksforGeeks, 2026-07-06; Stack Overflow (leeeroy, C. K. Young, Dmitry), 2010-01-24; CodeQuoi (Mia Combeau), 2022-11-02
-> Raw: [2026-07-06-multithreading-in-c.md](../../raw/concurrency/2026-07-06-multithreading-in-c.md); [2010-01-24-significance-of-pthread-flag.md](../../raw/concurrency/2010-01-24-significance-of-pthread-flag.md); [2022-11-02-threads-mutexes-concurrent-programming-in-c.md](../../raw/concurrency/2022-11-02-threads-mutexes-concurrent-programming-in-c.md)
+> Sources: GeeksforGeeks, 2026-07-06; Stack Overflow (leeeroy, C. K. Young, Dmitry), 2010-01-24; CodeQuoi (Mia Combeau), 2022-11-02; GeeksforGeeks, 2025-07-11
+> Raw: [2026-07-06-multithreading-in-c.md](../../raw/concurrency/2026-07-06-multithreading-in-c.md); [2010-01-24-significance-of-pthread-flag.md](../../raw/concurrency/2010-01-24-significance-of-pthread-flag.md); [2022-11-02-threads-mutexes-concurrent-programming-in-c.md](../../raw/concurrency/2022-11-02-threads-mutexes-concurrent-programming-in-c.md); [2025-07-11-thread-functions-in-c-c.md](../../raw/concurrency/2025-07-11-thread-functions-in-c-c.md)
 > Updated: 2026-12-23
 
 ## Overview
@@ -20,16 +20,26 @@ A thread is an independent sequence of execution within a process. Unlike separa
 
 ## The pthread API
 
-Using pthreads means including `<pthread.h>`; when required, the program is compiled with `gcc program.c -lpthread` to link the library.
+POSIX provides the thread API in `<pthread.h>`; GeeksforGeeks shows compiling with `gcc -pthread file.c` or `gcc -lpthread file.c` (see the linking discussion below for why `-pthread` is the portable choice).
 
 | Function | Purpose |
 |----------|---------|
-| `pthread_create(thread, attr, routine, arg)` | Creates and starts a thread. `thread` stores the new thread ID, `attr` holds attributes (`NULL` for defaults), `routine` is the function the thread runs, and `arg` is passed to it. |
-| `pthread_join(thread, retval)` | Blocks the calling thread until the given thread terminates. |
-| `pthread_detach(thread)` | Tells the OS it can reclaim the thread's resources as soon as it finishes; a detached thread can no longer be joined or killed. |
-| `pthread_exit(value)` | Explicitly terminates the calling thread; nothing after the call executes. |
-| `pthread_cancel(thread)` | Requests cancellation of a thread. Actual termination depends on whether the target is cancellable and handles cancellation. |
-| `pthread_self()` | Returns the ID of the calling thread, useful for identifying or storing it. |
+| `pthread_create(thread, attr, routine, arg)` | Creates and starts a thread. `thread` points to a `pthread_t` that receives the new ID, `attr` sets thread properties (`NULL` for defaults), `routine` is the function the thread runs (must return `void*` and take `void*`), and `arg` is a single argument (`NULL` if none; a struct or pointer passes multiple values). |
+| `pthread_join(thread, retval)` | Blocks the calling thread until the given thread terminates; `retval` optionally receives the thread's exit status (`NULL` to ignore it). Returns `0` on success, `EDEADLK` when joining itself, and `ESRCH` for an invalid or non-existent thread ID. |
+| `pthread_detach(thread)` | Tells the OS it can reclaim the thread's resources as soon as it finishes; a detached thread can no longer be joined. Returns `0` on success, `ESRCH` if no thread has that ID, and `EINVAL` if the thread is already detached. |
+| `pthread_exit(value)` | Explicitly terminates the calling thread without affecting other threads; `value` is the pointer returned to a joining thread (`NULL` if none), and nothing after the call executes. |
+| `pthread_cancel(thread)` | Requests cancellation of a thread. The thread must be in a cancelable state and check periodically for cancellation to exit safely. |
+| `pthread_self()` | Returns the `pthread_t` ID of the calling thread, useful for identifying or storing it. |
+| `pthread_equal(t1, t2)` | Compares two thread IDs to check whether they refer to the same thread. |
+
+> **Status: Disputed**
+> Within GeeksforGeeks (2025-07-11), the summary table and function description say `pthread_equal()` returns non-zero when two IDs are the same and zero otherwise, while the function's "Return value" bullets state the opposite (`0` for equal, non-zero for different). The worked example prints "The threads are different." for two distinct IDs, matching the table's non-zero-means-equal description.
+
+A few lifecycle consequences follow from the API:
+
+- Without `pthread_join()` (or `pthread_detach()`), the main thread may end before the threads it created, leading to unexpected behaviour.
+- `pthread_cancel()` sends a request; actual termination depends on the target's cancelable state and whether it handles cancellation.
+- `pthread_exit()` optionally hands a value back to a thread waiting in `pthread_join()`.
 
 ## Compiling and linking: -pthread vs -lpthread
 
@@ -51,9 +61,11 @@ Thread synchronization ensures safe access to shared resources. Common mechanism
 
 - **Mutexes** allow only one thread to access a resource at a time.
 - **Semaphores** control access using counters.
-- **Condition variables** let threads wait for specific conditions.
+- **Condition variables** let threads wait for specific conditions. The pthread family includes `pthread_cond_init()` and `pthread_cond_destroy()` for lifecycle, `pthread_cond_wait()` to block until the variable is signaled, `pthread_cond_signal()` to wake one waiting thread, and `pthread_cond_broadcast()` to wake all waiting threads.
 - **Barriers** synchronize multiple threads at predefined points.
 - **Read-write locks** permit multiple readers and a single writer.
+
+For mutex functions (`pthread_mutex_init`, `lock`, `unlock`, `destroy`), see [Mutex Lock (Linux Thread Synchronization)](mutex-lock.md).
 
 ## Trade-offs
 

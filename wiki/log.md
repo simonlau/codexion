@@ -34,3 +34,7 @@
 - Disposition: New; Update
 - Raw: raw/c-library/2020-07-11-gettimeofday-function.md
 - Updated: Codexion
+
+## [2026-12-23] ingest | Multithreading in C
+- Disposition: Update
+- Raw: raw/concurrency/2025-07-11-thread-functions-in-c-c.md
