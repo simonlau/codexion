@@ -1,5 +1,13 @@
 # Knowledge Base Index
 
+## c-library
+
+C library and system functions, their headers, structures and usage.
+
+| Article | Summary | Updated |
+|---------|---------|---------|
+| [gettimeofday()](c-library/gettimeofday.md) | `sys/time.h` time-of-day function: `timeval` and `timezone` fields, return value, and converting `tv_sec` with `localtime()`. | 2026-12-23 |
+
 ## concurrency
 
 Concurrent systems: threads, shared resources, scheduling and synchronization.

@@ -29,3 +29,8 @@
 ## [2026-12-23] ingest | Producer-Consumer Problem in C
 - Disposition: New
 - Raw: raw/concurrency/2025-07-23-producer-consumer-problem-in-c.md
+
+## [2026-12-23] ingest | gettimeofday()
+- Disposition: New; Update
+- Raw: raw/c-library/2020-07-11-gettimeofday-function.md
+- Updated: Codexion

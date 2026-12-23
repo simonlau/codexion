@@ -2,7 +2,7 @@
 
 > Sources: 42 School, Unknown
 > Raw: [codexion-subject.md](../../raw/concurrency/codexion-subject.md)
-> Updated: 2026-12-21
+> Updated: 2026-12-23
 
 ## Overview
 
@@ -73,3 +73,4 @@ The README must be written in English.
 ## See Also
 
 - [Dongle Arbitration: FIFO and EDF](dongle-arbitration.md)
+- [gettimeofday()](../c-library/gettimeofday.md)
