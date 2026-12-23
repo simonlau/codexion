@@ -1,8 +1,8 @@
 # Multithreading in C
 
-> Sources: GeeksforGeeks, 2026-07-06; Stack Overflow (leeeroy, C. K. Young, Dmitry), 2010-01-24
-> Raw: [2026-07-06-multithreading-in-c.md](../../raw/concurrency/2026-07-06-multithreading-in-c.md); [2010-01-24-significance-of-pthread-flag.md](../../raw/concurrency/2010-01-24-significance-of-pthread-flag.md)
-> Updated: 2026-12-21
+> Sources: GeeksforGeeks, 2026-07-06; Stack Overflow (leeeroy, C. K. Young, Dmitry), 2010-01-24; CodeQuoi (Mia Combeau), 2022-11-02
+> Raw: [2026-07-06-multithreading-in-c.md](../../raw/concurrency/2026-07-06-multithreading-in-c.md); [2010-01-24-significance-of-pthread-flag.md](../../raw/concurrency/2010-01-24-significance-of-pthread-flag.md); [2022-11-02-threads-mutexes-concurrent-programming-in-c.md](../../raw/concurrency/2022-11-02-threads-mutexes-concurrent-programming-in-c.md)
+> Updated: 2026-12-23
 
 ## Overview
 
@@ -13,7 +13,8 @@ Multithreading divides a process into several threads that execute concurrently,
 A thread is an independent sequence of execution within a process. Unlike separate processes, threads share the same memory space and operating system resources:
 
 - Each thread keeps its own program counter, registers and stack.
-- Threads share code, data, files and signals.
+- Threads share code, data, files and signals; the heap and open file descriptors are shared too.
+- Threads are peers, not a parent-child hierarchy: any thread can wait for or kill any other, and only the "main" thread is special for existing first.
 - Creating a thread is faster than creating a process.
 - Multiple threads can execute concurrently.
 
@@ -25,6 +26,7 @@ Using pthreads means including `<pthread.h>`; when required, the program is comp
 |----------|---------|
 | `pthread_create(thread, attr, routine, arg)` | Creates and starts a thread. `thread` stores the new thread ID, `attr` holds attributes (`NULL` for defaults), `routine` is the function the thread runs, and `arg` is passed to it. |
 | `pthread_join(thread, retval)` | Blocks the calling thread until the given thread terminates. |
+| `pthread_detach(thread)` | Tells the OS it can reclaim the thread's resources as soon as it finishes; a detached thread can no longer be joined or killed. |
 | `pthread_exit(value)` | Explicitly terminates the calling thread; nothing after the call executes. |
 | `pthread_cancel(thread)` | Requests cancellation of a thread. Actual termination depends on whether the target is cancellable and handles cancellation. |
 | `pthread_self()` | Returns the ID of the calling thread, useful for identifying or storing it. |
@@ -39,8 +41,8 @@ Using pthreads means including `<pthread.h>`; when required, the program is comp
 
 ## Common multithreading issues
 
-- **Race conditions**: multiple threads access shared data simultaneously, producing unpredictable results (for example, two threads updating the same counter variable).
-- **Deadlocks**: threads wait indefinitely for resources held by each other (thread A waits on a resource held by thread B, while B waits on one held by A).
+- **Race conditions**: multiple threads access shared data simultaneously, producing unpredictable results (for example, two threads updating the same counter variable). See [Data Races](data-races.md).
+- **Deadlocks**: threads wait indefinitely for resources held by each other (thread A waits on a resource held by thread B, while B waits on one held by A). See [Deadlocks](deadlocks.md).
 - **Starvation**: a thread is continuously denied access to resources (for example, a low-priority thread waiting indefinitely while high-priority threads keep executing).
 
 ## Synchronization mechanisms
@@ -73,3 +75,5 @@ Disadvantages:
 
 - [Codexion](codexion.md)
 - [Dongle Arbitration: FIFO and EDF](dongle-arbitration.md)
+- [Data Races](data-races.md)
+- [Deadlocks](deadlocks.md)

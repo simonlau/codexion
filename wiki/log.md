@@ -20,3 +20,8 @@
 ## [2026-12-21] ingest | Multithreading in C
 - Disposition: Update
 - Raw: raw/concurrency/2010-01-24-significance-of-pthread-flag.md
+
+## [2026-12-23] ingest | Data Races
+- Disposition: New; Update
+- Raw: raw/concurrency/2022-11-02-threads-mutexes-concurrent-programming-in-c.md
+- Updated: Deadlocks; Multithreading in C; Mutex Lock (Linux Thread Synchronization)

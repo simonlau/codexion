@@ -1,8 +1,8 @@
 # Mutex Lock (Linux Thread Synchronization)
 
-> Sources: GeeksforGeeks, 2025-08-25
-> Raw: [2025-08-25-mutex-lock-linux-thread-synchronization.md](../../raw/concurrency/2025-08-25-mutex-lock-linux-thread-synchronization.md)
-> Updated: 2026-12-21
+> Sources: GeeksforGeeks, 2025-08-25; CodeQuoi (Mia Combeau), 2022-11-02
+> Raw: [2025-08-25-mutex-lock-linux-thread-synchronization.md](../../raw/concurrency/2025-08-25-mutex-lock-linux-thread-synchronization.md); [2022-11-02-threads-mutexes-concurrent-programming-in-c.md](../../raw/concurrency/2022-11-02-threads-mutexes-concurrent-programming-in-c.md)
+> Updated: 2026-12-23
 
 ## Overview
 
@@ -24,15 +24,16 @@ A typical demonstration has two threads incrementing a shared counter and printi
 - A thread locks a region of code with the mutex and executes it.
 - If the scheduler performs a context switch, other threads ready to execute the same region are unblocked, but only one of them can proceed; any thread that finds the region already locked goes back to sleep.
 - Context switches may keep happening, but no thread can execute the locked region until the mutex is released.
-- Only the thread that locked the mutex can release it.
+- By contract, the mutex is released by the thread that locked it (its owner).
+- Note, however, that `pthread_mutex_unlock` does not check ownership: it merely sets the mutex to unlocked, so a mutex could be unlocked by a thread that never locked it. Carefully pairing lock and unlock calls is the programmer's job.
 - The result: once a thread has locked a piece of code, no other thread can execute that region until it is unlocked by the owner, which synchronizes threads working on shared resources.
 
 ## Usage pattern with pthreads
 
-- `pthread_mutex_init(&lock, NULL)` initializes the mutex at the start of the program.
-- `pthread_mutex_lock(&lock)` is called before touching the shared resource.
-- `pthread_mutex_unlock(&lock)` is called when the critical section ends.
-- `pthread_mutex_destroy(&lock)` releases the mutex once all threads are done.
+- `pthread_mutex_init(&lock, NULL)` initializes the mutex; the second parameter is for attributes and `NULL` selects the defaults. It only ever returns 0.
+- `pthread_mutex_lock(&lock)` acquires the mutex. If another thread already holds it, the caller is suspended until the mutex becomes available.
+- `pthread_mutex_unlock(&lock)` releases it. It assumes the caller is the owner but performs no ownership check.
+- `pthread_mutex_destroy(&lock)` destroys an unlocked mutex. In the LinuxThreads implementation no resources are attached to mutexes, so it mainly checks that the mutex isn't locked.
 
 With the mutex in place around the counter and its logging, both jobs' start and finish messages appear:
 
@@ -41,8 +42,20 @@ With the mutex in place around the counter and its logging, both jobs' start and
 > Job 2 started
 > Job 2 finished
 
+## Protecting a shared counter
+
+A typical pattern wraps the shared data and its mutex in a single structure:
+
+- The structure holds a `pthread_mutex_t` and the shared value.
+- Each thread locks the mutex around every increment and around every read of the value, then unlocks it.
+- With two threads each counting TIMES_TO_COUNT (21000) times, the expected total is 2 * TIMES_TO_COUNT. Without protection the total is often too low; with the mutex it is correct on every run, even when the threads' executions overlap.
+- Once all threads are joined, the main thread may read the value without the mutex: no other thread exists anymore, so no data race is possible.
+- The mutex is destroyed at the end.
+
 ## See Also
 
 - [Multithreading in C](multithreading-in-c.md)
+- [Data Races](data-races.md)
+- [Deadlocks](deadlocks.md)
 - [Codexion](codexion.md)
 - [Dongle Arbitration: FIFO and EDF](dongle-arbitration.md)
